@@ -53,7 +53,7 @@ export const GraphicsPortfolioSection: React.FC = () => {
 
         <div className="mb-8 space-y-3">
           <div className="relative flex items-center">
-            <Search className="absolute left-3.5 h-4 w-4 shrink-0 text-[#667085]" />
+            <Search className="absolute left-3.5 h-4 w-4 shrink-0 text-[#8a93a1]" />
             <input
               value={query}
               onChange={(event) => setQuery(event.target.value)}
@@ -64,8 +64,7 @@ export const GraphicsPortfolioSection: React.FC = () => {
             />
           </div>
 
-          {/* Wrap instead of horizontal scroll so no filter chip is clipped */}
-          <div className="flex min-w-0 flex-wrap items-center gap-1.5 rounded-[18px] border border-[#e2e8f0] bg-white p-1.5">
+          <div className="flex min-w-0 items-center gap-2 overflow-x-auto rounded-full border border-[#e2e8f0] bg-white p-1.5">
             <Filter className="ml-2 h-4 w-4 shrink-0 text-[#e07b0f]" />
             {categories.map((category) => (
               <button
@@ -106,7 +105,7 @@ export const GraphicsPortfolioSection: React.FC = () => {
                   Featured production plates
                 </h3>
               </div>
-              <span className="text-[12px] text-[#667085]">{featured.length} highlighted projects</span>
+              <span className="text-[12px] text-[#8a93a1]">{featured.length} highlighted projects</span>
             </div>
 
             <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -131,7 +130,7 @@ export const GraphicsPortfolioSection: React.FC = () => {
                 {filteredItems.length} {filteredItems.length === 1 ? 'project' : 'projects'}
               </h3>
             </div>
-            <div className="hidden text-right text-[12px] text-[#667085] sm:block">
+            <div className="hidden text-right text-[12px] text-[#8a93a1] sm:block">
               Click any project to inspect its role, context and production methods.
             </div>
           </div>
@@ -256,7 +255,7 @@ const PortfolioCard: React.FC<{
 
       <div className="space-y-3 p-4">
         <div>
-          <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#667085]">{item.context}</div>
+          <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#8a93a1]">{item.context}</div>
           <h4 className="mt-1 text-[15px] font-semibold text-[#111827] transition-colors group-hover:text-[#e07b0f]">
             {item.title}
           </h4>
@@ -269,7 +268,7 @@ const PortfolioCard: React.FC<{
             </span>
           ))}
         </div>
-        <div className="flex items-center justify-between border-t border-[#e2e8f0] pt-3 text-[11px] text-[#667085]">
+        <div className="flex items-center justify-between border-t border-[#e2e8f0] pt-3 text-[11px] text-[#8a93a1]">
           <span>{item.role}</span>
           <ArrowUpRight className="h-3.5 w-3.5 text-[#e07b0f]" />
         </div>
@@ -282,7 +281,7 @@ const MissingImage: React.FC = () => (
   <div className="flex h-full min-h-[220px] w-full flex-col items-center justify-center bg-[#f5f5f7] text-center">
     <ImageOff className="h-8 w-8 text-[#c3cad4]" />
     <p className="mt-3 text-[12px] font-medium text-[#5b6575]">Production image pending upload</p>
-    <p className="mt-1 max-w-[220px] text-[10px] leading-4 text-[#667085]">
+    <p className="mt-1 max-w-[220px] text-[10px] leading-4 text-[#8a93a1]">
       The portfolio entry is ready; the source image will populate this plate when uploaded.
     </p>
   </div>

@@ -1,5 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { useDialogFocus } from '../hooks/useDialogFocus';
+import React, { useState } from 'react';
 import { X, Sparkles, Check } from 'lucide-react';
 import { UserProfile } from '../types';
 import { TOMOE_PROFILE, WILBERFORCE_PROFILE } from '../data/portfolioData';
@@ -32,18 +31,6 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
   const [githubUrl, setGithubUrl] = useState(currentProfile.githubUrl);
 
   const [savedSuccess, setSavedSuccess] = useState(false);
-  const panelRef = useRef<HTMLDivElement>(null);
-  useDialogFocus(isOpen, panelRef);
-
-  // Escape dismisses the dialog, matching the backdrop click behaviour
-  useEffect(() => {
-    if (!isOpen) return;
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
@@ -85,14 +72,10 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
   return (
     <div
       id="profile-customizer-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Portfolio identity and profile"
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#111827]/40 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        ref={panelRef}
         className="relative w-full max-w-xl bg-white border border-[#e2e8f0] rounded-[24px] p-6 shadow-[0_24px_80px_-24px_rgba(17,24,39,0.35)] space-y-5 max-h-[90vh] overflow-y-auto"
         onClick={(e) => e.stopPropagation()}
       >
@@ -179,26 +162,23 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
           </div>
         </div>
 
-        {/* Custom Edit Form. Labels use htmlFor/ids so screen readers announce each field. */}
+        {/* Custom Edit Form */}
         <form onSubmit={handleSave} className="space-y-3.5 pt-4 border-t border-[#e2e8f0]">
           <div className={labelClass}>Fine-Tune Details:</div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="profile-field-name" className={labelClass}>Display Name</label>
+              <label className={labelClass}>Display Name</label>
               <input
-                id="profile-field-name"
                 type="text"
-                autoFocus
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 className="ds-input text-xs"
               />
             </div>
             <div>
-              <label htmlFor="profile-field-handle" className={labelClass}>Handle / Moniker</label>
+              <label className={labelClass}>Handle / Moniker</label>
               <input
-                id="profile-field-handle"
                 type="text"
                 value={handle}
                 onChange={(e) => setHandle(e.target.value)}
@@ -209,9 +189,8 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="profile-field-primary-title" className={labelClass}>Primary Title</label>
+              <label className={labelClass}>Primary Title</label>
               <input
-                id="profile-field-primary-title"
                 type="text"
                 value={primaryTitle}
                 onChange={(e) => setPrimaryTitle(e.target.value)}
@@ -219,9 +198,8 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
               />
             </div>
             <div>
-              <label htmlFor="profile-field-secondary-title" className={labelClass}>Secondary Title</label>
+              <label className={labelClass}>Secondary Title</label>
               <input
-                id="profile-field-secondary-title"
                 type="text"
                 value={secondaryTitle}
                 onChange={(e) => setSecondaryTitle(e.target.value)}
@@ -231,9 +209,8 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
           </div>
 
           <div>
-            <label htmlFor="profile-field-bio" className={labelClass}>Short Headline Bio</label>
+            <label className={labelClass}>Short Headline Bio</label>
             <textarea
-              id="profile-field-bio"
               rows={3}
               value={shortBio}
               onChange={(e) => setShortBio(e.target.value)}
@@ -243,9 +220,8 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label htmlFor="profile-field-email" className={labelClass}>Contact Email</label>
+              <label className={labelClass}>Contact Email</label>
               <input
-                id="profile-field-email"
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -253,9 +229,8 @@ export const ProfileCustomizerModal: React.FC<ProfileCustomizerModalProps> = ({
               />
             </div>
             <div>
-              <label htmlFor="profile-field-location" className={labelClass}>Location</label>
+              <label className={labelClass}>Location</label>
               <input
-                id="profile-field-location"
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}

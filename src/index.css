@@ -27,6 +27,11 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  :focus-visible {
+    outline: 3px solid #809d65;
+    outline-offset: 3px;
+  }
+
   code, pre, .font-mono {
     font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
@@ -39,38 +44,6 @@
     background: var(--orange-soft);
     color: var(--ink);
   }
-
-  /* Keyboard-only focus ring for controls outside the .ds-* design system */
-  :where(a, button, select, summary, input:not(.ds-input), textarea:not(.ds-input), [tabindex]):focus-visible {
-    outline: 2px solid var(--orange);
-    outline-offset: 2px;
-  }
-}
-
-/* Toggled from App.tsx while a modal or the terminal is open */
-body.overlay-open {
-  overflow: hidden;
-}
-
-/* Skip-to-content link: parked off-screen until it receives keyboard focus */
-.skip-link {
-  position: fixed;
-  top: 12px;
-  left: 12px;
-  z-index: 100;
-  transform: translateY(-160%);
-  padding: 10px 18px;
-  border-radius: 999px;
-  background: var(--orange);
-  color: #fff;
-  font-size: 14px;
-  font-weight: 600;
-  box-shadow: 0 12px 30px rgba(17, 24, 39, 0.2);
-  transition: transform 0.2s;
-}
-.skip-link:focus,
-.skip-link:focus-visible {
-  transform: translateY(0);
 }
 
 /* Lightweight scrollbar */
@@ -121,10 +94,7 @@ body.overlay-open {
   padding: 64px 0;
   border-bottom: 1px solid var(--line);
   background: #fff;
-  /* Keeps anchor jumps clear of the 72px fixed navbar */
-  scroll-margin-top: 88px;
 }
-#hero { scroll-margin-top: 0; }
 @media (min-width: 768px) {
   .ds-section { padding: 88px 0; }
 }
@@ -248,8 +218,7 @@ body.overlay-open {
   outline: none;
   transition: border-color 0.2s, box-shadow 0.2s;
 }
-/* #667085 instead of #9aa3af to meet AA contrast on white and panel backgrounds */
-.ds-input::placeholder { color: #667085; }
+.ds-input::placeholder { color: #9aa3af; }
 .ds-input:focus {
   border-color: var(--orange);
   box-shadow: 0 0 0 4px rgba(224, 123, 15, 0.12);
@@ -260,16 +229,7 @@ body.overlay-open {
   color: #e2e8f0;
 }
 
-/* Honour the OS motion preference everywhere, not just on .ds-* elements */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  .ds-card--hover:hover,
-  .ds-btn:hover,
-  .ds-btn:active { transform: none; }
+  .ds-card, .ds-btn { transition: none; }
 }

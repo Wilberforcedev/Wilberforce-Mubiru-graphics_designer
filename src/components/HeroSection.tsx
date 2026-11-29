@@ -96,7 +96,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 <span className="block">
                   <span className="text-[#e07b0f]">{lastName}</span>
                   <span className="text-[#e07b0f]">.</span>
-                  <span className="text-[#667085]"> </span>
+                  <span className="text-[#8a93a1]"> </span>
                 </span>
               )}
             </h1>

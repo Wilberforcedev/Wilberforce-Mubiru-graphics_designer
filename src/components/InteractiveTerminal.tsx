@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Terminal as TerminalIcon, X, Maximize2, Minimize2, CornerDownLeft } from 'lucide-react';
 import { UserProfile, CodeRepository, TechnicalSkill } from '../types';
-import { useDialogFocus } from '../hooks/useDialogFocus';
 
 interface InteractiveTerminalProps {
   isOpen: boolean;
@@ -45,8 +44,6 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const bottomRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const panelRef = useRef<HTMLDivElement>(null);
-  useDialogFocus(isOpen, panelRef);
 
   useEffect(() => {
     if (isOpen) {
@@ -61,10 +58,6 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
         e.preventDefault();
         if (isOpen) onClose();
-      }
-      // Escape closes the terminal, consistent with the other overlays
-      if (e.key === 'Escape' && isOpen) {
-        onClose();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -231,14 +224,10 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
   return (
     <div
       id="terminal-overlay"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Interactive engineer terminal"
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#111827]/40 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
-        ref={panelRef}
         className={`relative w-full ${
           isExpanded ? 'max-w-6xl h-[85vh]' : 'max-w-3xl h-[560px]'
         } bg-[#0f172a] border border-[#111827]/25 rounded-[24px] shadow-[0_24px_80px_-20px_rgba(17,24,39,0.55)] overflow-hidden flex flex-col font-mono transition-all duration-200`}
@@ -312,7 +301,7 @@ export const InteractiveTerminal: React.FC<InteractiveTerminalProps> = ({
             value={inputVal}
             onChange={(e) => setInputVal(e.target.value)}
             placeholder="Type 'help', 'skills', 'repos', 'stats', 'sudo hire'..."
-            className="flex-1 bg-transparent text-slate-100 placeholder:text-slate-600 font-mono"
+            className="flex-1 bg-transparent text-slate-100 placeholder:text-slate-600 focus:outline-none font-mono"
             autoFocus
           />
           <button

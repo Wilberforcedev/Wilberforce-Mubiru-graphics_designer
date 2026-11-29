@@ -133,7 +133,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projects }) =>
                   <div className="space-y-1.5 p-4">
                     <div className="flex items-center justify-between text-[11px] font-medium">
                       <span className="text-[#e07b0f]">{plate.category}</span>
-                      <span className="text-[#667085]">{plate.benchmarks[0]?.value}</span>
+                      <span className="text-[#8a93a1]">{plate.benchmarks[0]?.value}</span>
                     </div>
                     <h3 className="line-clamp-1 text-[15px] font-semibold text-[#111827] transition-colors group-hover:text-[#e07b0f]">
                       {plate.title}
@@ -157,8 +157,8 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projects }) =>
             </h3>
           </div>
 
-          {/* Project Selector Tabs. Wrapping keeps every case study visible at any width. */}
-          <div className="mb-8 flex flex-wrap items-center gap-2 pb-1">
+          {/* Project Selector Tabs */}
+          <div className="mb-8 flex items-center gap-2 overflow-x-auto pb-1">
             {projects.map((proj) => {
               const isActive = proj.id === activeProject.id;
               return (
@@ -268,7 +268,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projects }) =>
                       <div key={bm.label} className="rounded-xl border border-[#e2e8f0] bg-[#f5f5f7] p-4">
                         <div className="mb-1 text-[11px] font-medium text-[#5b6575]">{bm.label}</div>
                         <div className="text-[24px] font-semibold tracking-[-0.02em] text-[#0c791e]">{bm.value}</div>
-                        <div className="mt-1 text-[11px] text-[#667085]">{bm.sublabel}</div>
+                        <div className="mt-1 text-[11px] text-[#8a93a1]">{bm.sublabel}</div>
                       </div>
                     ))}
                   </div>
@@ -293,7 +293,7 @@ export const ProjectShowcase: React.FC<ProjectShowcaseProps> = ({ projects }) =>
                             <div className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#f5dcc1] bg-[#fdf2e5] text-[#e07b0f]">
                               <StepIcon className="h-4 w-4" />
                             </div>
-                            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#667085]">
+                            <span className="text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8a93a1]">
                               STAGE 0{idx + 1}
                             </span>
                           </div>
