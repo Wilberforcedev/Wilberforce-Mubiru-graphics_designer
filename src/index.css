@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Class-based dark theme so the header toggle can override the OS preference */
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
   --ink: #111827;
   --ink-2: #1f2937;
@@ -18,6 +21,10 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
@@ -232,4 +239,13 @@
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .ds-card, .ds-btn { transition: none; }
+}
+
+/* Unlayered so it wins over the body's background utility in index.html */
+html.dark body {
+  background-color: #0f1512;
+}
+
+html.dark input::placeholder {
+  color: #8b978c;
 }
