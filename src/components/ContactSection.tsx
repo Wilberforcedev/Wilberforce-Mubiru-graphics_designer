@@ -147,11 +147,11 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
 
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div className="rounded-xl border border-[#e2e8f0] bg-[#f5f5f7] p-3">
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#8a93a1]">LOCATION</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#667085]">LOCATION</div>
                   <div className="mt-0.5 text-[13px] font-semibold text-[#111827]">{profile.location}</div>
                 </div>
                 <div className="rounded-xl border border-[#e2e8f0] bg-[#f5f5f7] p-3">
-                  <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#8a93a1]">LOCAL TIME</div>
+                  <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-[#667085]">LOCAL TIME</div>
                   <div className="mt-0.5 text-[13px] font-semibold text-[#0c791e]">{currentTime || 'Active'}</div>
                 </div>
               </div>
@@ -190,7 +190,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
             {/* Direct Copyable Email Box */}
             <div className="flex items-center justify-between gap-3 rounded-[20px] border border-[#e2e8f0] bg-white p-5">
               <div className="min-w-0">
-                <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#8a93a1]">
+                <div className="mb-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-[#667085]">
                   DIRECT INBOX
                 </div>
                 <div className="truncate text-[13px] font-medium text-[#111827]">{profile.email}</div>
@@ -224,7 +224,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                 className="group flex items-center justify-between rounded-xl border border-[#e2e8f0] bg-white p-3.5 transition-colors hover:border-[#e07b0f]"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8a93a1]">
+                  <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#667085]">
                     <Linkedin className="h-3 w-3" />
                     <span>LINKEDIN</span>
                   </div>
@@ -232,7 +232,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     {profile.linkedinHandle || 'wilberforce-mubiru'}
                   </div>
                 </div>
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#8a93a1] group-hover:text-[#e07b0f]" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#667085] group-hover:text-[#e07b0f]" />
               </a>
 
               <a
@@ -243,7 +243,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                 className="group flex items-center justify-between rounded-xl border border-[#e2e8f0] bg-white p-3.5 transition-colors hover:border-[#e07b0f]"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8a93a1]">
+                  <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#667085]">
                     <Instagram className="h-3 w-3" />
                     <span>INSTAGRAM</span>
                   </div>
@@ -251,7 +251,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     @{profile.instagramHandle || 'willinho23'}
                   </div>
                 </div>
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#8a93a1] group-hover:text-[#e07b0f]" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#667085] group-hover:text-[#e07b0f]" />
               </a>
 
               <a
@@ -262,7 +262,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                 className="group flex items-center justify-between rounded-xl border border-[#e2e8f0] bg-white p-3.5 transition-colors hover:border-[#e07b0f]"
               >
                 <div className="min-w-0">
-                  <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#8a93a1]">
+                  <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-[#667085]">
                     <Github className="h-3 w-3" />
                     <span>GITHUB</span>
                   </div>
@@ -270,7 +270,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({ profile }) => {
                     @{profile.handle}
                   </div>
                 </div>
-                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#8a93a1] group-hover:text-[#e07b0f]" />
+                <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#667085] group-hover:text-[#e07b0f]" />
               </a>
 
               <a

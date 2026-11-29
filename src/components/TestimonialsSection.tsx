@@ -129,8 +129,8 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
           </button>
         </div>
 
-        {/* Filter Pills */}
-        <div className="mb-8 flex items-center gap-2 overflow-x-auto pb-1">
+        {/* Filter Pills. Wrapping keeps every category visible at any width. */}
+        <div className="mb-8 flex flex-wrap items-center gap-2 pb-1">
           {categories.map((cat) => {
             const isActive = selectedFilter === cat.id;
             return (
@@ -210,7 +210,7 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
                   <span className="max-w-[200px] truncate font-medium text-[#e07b0f]" title={t.projectDelivered}>
                     ⚡ {t.projectDelivered}
                   </span>
-                  <span className="shrink-0 text-[#8a93a1]">{t.date}</span>
+                  <span className="shrink-0 text-[#667085]">{t.date}</span>
                 </div>
               </div>
             </div>

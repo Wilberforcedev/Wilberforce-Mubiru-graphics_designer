@@ -138,7 +138,7 @@ export const RepoDashboard: React.FC<RepoDashboardProps> = ({ repositories }) =>
         <div className="mb-8 space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row">
             <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#8a93a1]" />
+              <Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#667085]" />
               <input
                 id="repo-search-input"
                 type="text"
@@ -151,21 +151,22 @@ export const RepoDashboard: React.FC<RepoDashboardProps> = ({ repositories }) =>
               {searchQuery && (
                 <button
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-medium text-[#8a93a1] transition-colors hover:text-[#e07b0f]"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[12px] font-medium text-[#667085] transition-colors hover:text-[#e07b0f]"
                 >
                   Clear
                 </button>
               )}
             </div>
 
+            {/* The select's negative margin + padding extend its hit area to the full pill height */}
             <div className="flex items-center gap-2 rounded-full border border-[#e2e8f0] bg-white px-4 py-2 text-[12px] font-medium text-[#3f4a5a]">
-              <ArrowUpDown className="h-3.5 w-3.5 text-[#8a93a1]" />
+              <ArrowUpDown className="h-3.5 w-3.5 text-[#667085]" />
               <span>Sort:</span>
               <select
                 id="repo-sort-select"
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value as any)}
-                className="cursor-pointer bg-transparent font-semibold text-[#e07b0f] focus:outline-none"
+                className="-my-2 cursor-pointer bg-transparent py-2 font-semibold text-[#e07b0f]"
               >
                 <option value="stars">Most Stars</option>
                 <option value="forks">Most Forks</option>
@@ -176,7 +177,7 @@ export const RepoDashboard: React.FC<RepoDashboardProps> = ({ repositories }) =>
 
           {/* Language & Category Tabs */}
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8a93a1]">Language:</span>
+            <span className="mr-1 text-[11px] font-semibold uppercase tracking-[0.1em] text-[#667085]">Language:</span>
             {[
               { id: 'all', label: 'All Languages' },
               { id: 'go', label: 'Go (Golang)', color: '#00ADD8' },
@@ -204,7 +205,7 @@ export const RepoDashboard: React.FC<RepoDashboardProps> = ({ repositories }) =>
 
             <div className="mx-2 hidden h-4 w-px bg-[#e2e8f0] sm:block" />
 
-            <span className="mr-1 hidden text-[11px] font-semibold uppercase tracking-[0.1em] text-[#8a93a1] sm:inline">
+            <span className="mr-1 hidden text-[11px] font-semibold uppercase tracking-[0.1em] text-[#667085] sm:inline">
               Category:
             </span>
             {[
@@ -274,7 +275,7 @@ export const RepoDashboard: React.FC<RepoDashboardProps> = ({ repositories }) =>
                           >
                             {repo.name}
                           </h3>
-                          <span className="text-[11px] text-[#8a93a1]">
+                          <span className="text-[11px] text-[#667085]">
                             {repo.version} • {repo.license}
                           </span>
                         </div>
@@ -282,8 +283,9 @@ export const RepoDashboard: React.FC<RepoDashboardProps> = ({ repositories }) =>
 
                       <button
                         id={`star-btn-${repo.id}`}
+                        aria-pressed={isStarred}
                         onClick={(e) => handleToggleStar(repo.id, e)}
-                        className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-semibold transition-colors ${
+                        className={`flex shrink-0 items-center gap-1 rounded-full border px-2.5 py-1.5 text-[11px] font-semibold transition-colors ${
                           isStarred
                             ? 'border-[#f7e3b8] bg-[#fdf6e7] text-[#9a6a05]'
                             : 'border-[#e2e8f0] bg-white text-[#5b6575] hover:border-[#e07b0f] hover:text-[#e07b0f]'
@@ -304,7 +306,7 @@ export const RepoDashboard: React.FC<RepoDashboardProps> = ({ repositories }) =>
                         </span>
                       ))}
                       {repo.topics.length > 4 && (
-                        <span className="rounded-full bg-[#f5f5f7] px-2 py-1 text-[10px] font-medium text-[#8a93a1]">
+                        <span className="rounded-full bg-[#f5f5f7] px-2 py-1 text-[10px] font-medium text-[#667085]">
                           +{repo.topics.length - 4}
                         </span>
                       )}
@@ -318,10 +320,10 @@ export const RepoDashboard: React.FC<RepoDashboardProps> = ({ repositories }) =>
                         <span className="font-medium text-[#3f4a5a]">{repo.primaryLanguage}</span>
                       </div>
                       <div className="flex items-center gap-1">
-                        <GitFork className="h-3 w-3 text-[#8a93a1]" />
+                        <GitFork className="h-3 w-3 text-[#667085]" />
                         <span>{repo.forks}</span>
                       </div>
-                      <div className="hidden items-center gap-1 text-[#8a93a1] sm:flex">
+                      <div className="hidden items-center gap-1 text-[#667085] sm:flex">
                         <Clock className="h-3 w-3" />
                         <span>{repo.updatedAt}</span>
                       </div>

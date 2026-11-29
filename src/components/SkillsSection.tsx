@@ -109,8 +109,8 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
           </div>
         </div>
 
-        {/* Category Filter Tabs */}
-        <div className="mb-8 flex items-center gap-2 overflow-x-auto pb-1">
+        {/* Category Filter Tabs. Wrapping keeps every category visible at any width. */}
+        <div className="mb-8 flex flex-wrap items-center gap-2 pb-1">
           {categories.map((cat) => {
             const isActive = selectedCategory === cat.id;
             return (
@@ -191,7 +191,7 @@ export const SkillsSection: React.FC<SkillsSectionProps> = ({ skills }) => {
                       </span>
                     ))}
                     {skill.tags.length > 3 && (
-                      <span className="rounded-full bg-[#f5f5f7] px-2 py-1 text-[10px] font-medium text-[#8a93a1]">
+                      <span className="rounded-full bg-[#f5f5f7] px-2 py-1 text-[10px] font-medium text-[#667085]">
                         +{skill.tags.length - 3}
                       </span>
                     )}

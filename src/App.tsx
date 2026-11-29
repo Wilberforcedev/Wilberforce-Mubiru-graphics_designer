@@ -60,6 +60,13 @@ export default function App() {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, []);
 
+  // Prevent the page behind an overlay from scrolling
+  useEffect(() => {
+    const overlayOpen = isTerminalOpen || isCustomizerOpen || isCommandPaletteOpen;
+    document.body.classList.toggle('overlay-open', overlayOpen);
+    return () => document.body.classList.remove('overlay-open');
+  }, [isTerminalOpen, isCustomizerOpen, isCommandPaletteOpen]);
+
   // Dynamically select repositories based on selected profile
   const activeRepos = profile.name.toLowerCase().includes('tomoe')
     ? TOMOE_CODE_REPOSITORIES
@@ -97,6 +104,11 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-white text-[#111827] flex flex-col selection:bg-[#fdf2e5] selection:text-[#111827] relative overflow-x-hidden">
+      {/* Keyboard-only jump link, revealed on focus */}
+      <a href="#main-content" className="skip-link">
+        Skip to content
+      </a>
+
       {/* Top Sticky Navigation Bar */}
       <Navbar
         currentProfile={profile}
@@ -105,8 +117,8 @@ export default function App() {
         onToggleProfile={handleToggleProfile}
       />
 
-      {/* Main Content Sections */}
-      <main className="flex-1">
+      {/* tabIndex={-1} lets the skip link move focus here without adding it to the tab order */}
+      <main id="main-content" tabIndex={-1} className="flex-1 outline-none">
         {/* 1. Hero & Value Proposition */}
         <HeroSection
           profile={profile}

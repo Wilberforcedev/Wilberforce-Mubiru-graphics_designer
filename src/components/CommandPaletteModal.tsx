@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { useDialogFocus } from '../hooks/useDialogFocus';
 import {
   Search,
   Terminal,
@@ -44,6 +45,8 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
   onToggleProfile,
 }) => {
   const [query, setQuery] = useState('');
+  const panelRef = useRef<HTMLDivElement>(null);
+  useDialogFocus(isOpen, panelRef);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -85,6 +88,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
       onClick={onClose}
     >
       <div
+        ref={panelRef}
         className="w-full max-w-2xl bg-white border border-[#e2e8f0] rounded-[24px] shadow-[0_24px_80px_-24px_rgba(17,24,39,0.35)] overflow-hidden text-xs"
         onClick={(e) => e.stopPropagation()}
       >
@@ -97,7 +101,7 @@ export const CommandPaletteModal: React.FC<CommandPaletteModalProps> = ({
             placeholder="Type a command or search repos, projects, social profiles..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            className="w-full bg-transparent text-[#111827] placeholder:text-[#9aa3b2] focus:outline-none text-sm"
+            className="w-full bg-transparent text-[#111827] placeholder:text-[#667085] text-sm"
           />
           <button
             onClick={onClose}

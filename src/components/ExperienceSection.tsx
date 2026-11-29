@@ -64,11 +64,11 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
 
                     <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium">
                       <span className="inline-flex items-center gap-1 rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 text-[#5b6575]">
-                        <Calendar className="h-3 w-3 text-[#8a93a1]" />
+                        <Calendar className="h-3 w-3 text-[#667085]" />
                         {item.period}
                       </span>
                       <span className="inline-flex items-center gap-1 rounded-full border border-[#e2e8f0] bg-white px-2.5 py-1 text-[#5b6575]">
-                        <MapPin className="h-3 w-3 text-[#8a93a1]" />
+                        <MapPin className="h-3 w-3 text-[#667085]" />
                         {item.location}
                       </span>
                       <span

@@ -333,7 +333,7 @@ export const InteractivePrepressStudio: React.FC = () => {
                     }`}
                   >
                     <div className="truncate font-semibold text-[#111827]">{g.name}</div>
-                    <div className="mt-0.5 truncate text-[10px] text-[#8a93a1]">{g.fabric}</div>
+                    <div className="mt-0.5 truncate text-[10px] text-[#667085]">{g.fabric}</div>
                   </button>
                 ))}
               </div>
@@ -365,7 +365,7 @@ export const InteractivePrepressStudio: React.FC = () => {
             <div className="space-y-3 rounded-[20px] border border-[#e2e8f0] bg-white p-4">
               <div className="flex items-center justify-between border-b border-[#e2e8f0] pb-2">
                 <span className={labelClass}>Color Separation Channels:</span>
-                <span className="text-[10px] text-[#8a93a1]">Toggle layer visibility</span>
+                <span className="text-[10px] text-[#667085]">Toggle layer visibility</span>
               </div>
 
               <div className="max-h-60 space-y-2 overflow-y-auto pr-1">
@@ -386,14 +386,14 @@ export const InteractivePrepressStudio: React.FC = () => {
                       />
                       <div>
                         <div className="text-[12px] font-semibold text-[#111827]">{ch.name}</div>
-                        <div className="text-[10px] text-[#8a93a1]">
+                        <div className="text-[10px] text-[#667085]">
                           Mesh: {ch.meshCount} • {ch.inkType}
                         </div>
                       </div>
                     </div>
 
                     <button
-                      className="text-[#8a93a1] transition-colors hover:text-[#e07b0f]"
+                      className="text-[#667085] transition-colors hover:text-[#e07b0f]"
                       title={ch.enabled ? 'Mute Channel' : 'Enable Channel'}
                     >
                       {ch.enabled ? <Eye className="h-4 w-4 text-[#0c791e]" /> : <EyeOff className="h-4 w-4" />}
@@ -423,7 +423,7 @@ export const InteractivePrepressStudio: React.FC = () => {
                   onChange={(e) => setMeshTension(Number(e.target.value))}
                   className="h-1.5 w-full cursor-pointer rounded-lg bg-[#e2e8f0] accent-[#0c791e]"
                 />
-                <div className="mt-1 flex justify-between text-[10px] text-[#8a93a1]">
+                <div className="mt-1 flex justify-between text-[10px] text-[#667085]">
                   <span>16 (Manual)</span>
                   <span>24 (Standard DTF)</span>
                   <span>30 (High Precision)</span>
@@ -444,7 +444,7 @@ export const InteractivePrepressStudio: React.FC = () => {
                   onChange={(e) => setChokePixels(Number(e.target.value))}
                   className="h-1.5 w-full cursor-pointer rounded-lg bg-[#e2e8f0] accent-[#e07b0f]"
                 />
-                <div className="mt-1 flex justify-between text-[10px] text-[#8a93a1]">
+                <div className="mt-1 flex justify-between text-[10px] text-[#667085]">
                   <span>0px (Risk of white halo)</span>
                   <span>1px (Optimal)</span>
                   <span>3px (Aggressive)</span>
