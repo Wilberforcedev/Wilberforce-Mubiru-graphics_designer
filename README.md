@@ -2,7 +2,7 @@
 
 Portfolio site for selected graphic design, visual identity, print, apparel and branded merchandise work by Wilberforce Mubiru, a graphic designer based in Kampala, Uganda.
 
-**Live:** [mubiruwilberforce.netlify.app](https://mubiruwilberforce.netlify.app/)
+**Live:** [wilberforce-mubiru.netlify.app](https://wilberforce-mubiru.netlify.app/)
 
 ## What's inside
 

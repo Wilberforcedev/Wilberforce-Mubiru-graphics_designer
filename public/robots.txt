@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://mubiruwilberforce.netlify.app/sitemap.xml
+Sitemap: https://wilberforce-mubiru.netlify.app/sitemap.xml
